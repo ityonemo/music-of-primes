@@ -78,11 +78,6 @@ proof
       theNormLiesInTheRationalStratum(g) and
       (not hasLocalUnitsAboveTheSelectedPrimes(g))
     [by cite theSplitPrimeWitnessExists]
-  @agreement-unfolds |
-    theTwoStratumDescriptionsAgree() iff
-      (forall g: Idele;
-      theNormLiesInTheRationalStratum(g) iff hasLocalUnitsAboveTheSelectedPrimes(g))
-    [by cite agreementMeansCoextensive]
   @given-they-agree |
     assume theTwoStratumDescriptionsAgree() {
       @they-agree |
@@ -91,7 +86,7 @@ proof
       @coextensive |
         forall g: Idele;
           theNormLiesInTheRationalStratum(g) iff hasLocalUnitsAboveTheSelectedPrimes(g)
-        [using tautology agreement-unfolds they-agree]
+        [using tautology agreementMeansCoextensive they-agree]
       @contradiction-at-the-witness |
         unpack g: Idele from witness-exists {
           @witness-properties |

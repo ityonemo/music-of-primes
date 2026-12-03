@@ -179,20 +179,12 @@ proof
           @no-zeros-left |
             noZerosLeftOfTheCriticalLine()
             [by hypothesis given-no-zeros-left]
-          @right-unfolds |
-            noZerosRightOfTheCriticalLine() iff
-              (forall r: Zero; isNonTrivialZero(r) -> (not rightOfTheCriticalLine(r)))
-            [by cite noZerosRightMeansNoZeroIsRight]
-          @left-unfolds |
-            noZerosLeftOfTheCriticalLine() iff
-              (forall r: Zero; isNonTrivialZero(r) -> (not leftOfTheCriticalLine(r)))
-            [by cite noZerosLeftMeansNoZeroIsLeft]
           @no-zero-is-right |
             forall r: Zero; isNonTrivialZero(r) -> (not rightOfTheCriticalLine(r))
-            [using tautology right-unfolds no-zeros-right]
+            [using tautology noZerosRightMeansNoZeroIsRight no-zeros-right]
           @no-zero-is-left |
             forall r: Zero; isNonTrivialZero(r) -> (not leftOfTheCriticalLine(r))
-            [using tautology left-unfolds no-zeros-left]
+            [using tautology noZerosLeftMeansNoZeroIsLeft no-zeros-left]
           @on-the-line-definition |
             forall q: Zero;
               onTheCriticalLine(q) iff
